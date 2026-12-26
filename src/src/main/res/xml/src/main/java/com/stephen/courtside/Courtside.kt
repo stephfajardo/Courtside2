@@ -6,28 +6,7 @@ import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.ListView
 import android.widget.Toast
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.glance.GlanceId
-import androidx.glance.GlanceModifier
-import androidx.glance.action.actionStartActivity
-import androidx.glance.action.clickable
-import androidx.glance.appwidget.GlanceAppWidget
-import androidx.glance.appwidget.GlanceAppWidgetReceiver
-import androidx.glance.appwidget.provideContent
 import androidx.glance.appwidget.updateAll
-import androidx.glance.background
-import androidx.glance.layout.Alignment
-import androidx.glance.layout.Column
-import androidx.glance.layout.fillMaxSize
-import androidx.glance.layout.padding
-import androidx.glance.text.FontWeight
-import androidx.glance.text.Text
-import androidx.glance.text.TextStyle
-import androidx.glance.unit.ColorProvider
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -64,32 +43,4 @@ class MainActivity : Activity() {
         }
         setContentView(list)
     }
-}
-
-class CourtsideWidget : GlanceAppWidget() {
-    override suspend fun provideGlance(context: Context, id: GlanceId) {
-        selectedTeam.value = prefs(context).getString("team", "") ?: ""
-        provideContent {
-            val team by selectedTeam.collectAsState()
-            val white = ColorProvider(Color.White)
-            Column(
-                modifier = GlanceModifier.fillMaxSize()
-                    .background(Color(0xFF17408B))
-                    .padding(16.dp)
-                    .clickable(actionStartActivity<MainActivity>()),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(
-                    team.ifEmpty { "Tap to pick a team" },
-                    style = TextStyle(color = white, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                )
-                Text("Courtside", style = TextStyle(color = white, fontSize = 12.sp))
-            }
-        }
-    }
-}
-
-class CourtsideReceiver : GlanceAppWidgetReceiver() {
-    override val glanceAppWidget: GlanceAppWidget = CourtsideWidget()
 }
